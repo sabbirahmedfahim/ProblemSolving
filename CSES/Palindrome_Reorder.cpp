@@ -1,8 +1,8 @@
 #include <bits/stdc++.h>
 #define nl '\n'
-#define ll long long int
-#define all(v) v.begin(),v.end()
-#define print(v) for(auto data : v) cout << data << " "; cout << nl
+#define ll long long
+#define all(c) c.begin(),c.end()
+#define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
 
 int main()
@@ -10,37 +10,46 @@ int main()
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
     string s; cin >> s;
-    map<char, int> mp; for(auto data : s) mp[data]++;
-    int odd = 0;
-    char c; 
-    for(auto [key, val] : mp) 
+
+    map<char, int> mp;
+    for(auto e : s) mp[e]++;
+
+    int n = s.size();
+
+    int oddNum = 0;
+    char who;
+    for(auto [x, y] : mp)
     {
-        if(val%2) 
+        if(y & 1) 
         {
-            odd++; c += key;
+            oddNum++; who = x;
         }
     }
 
-    if((s.size()%2 == 0 && odd > 0) || (s.size()%2 && odd > 1)) cout << "NO SOLUTION" << nl;
-    else 
+    if((n % 2 == 0 && oddNum) || (n % 2 == 1 && oddNum != 1))
     {
-        deque<char> dq;
-        if(s.size()%2) 
-        {
-            dq.push_back(c); mp[c]--;
-        }
-        for(auto [key, val] : mp)
-        {
-            while (1)
-            {
-                if(mp[key]%2 == 0 && mp[key] != 0) dq.push_front(key);
-                else if(mp[key]%2) dq.push_back(key);
-                else break;
-                mp[key]--;
-            }
-        }
-        for(auto data : dq) cout << data; cout << nl;
+        cout << "NO SOLUTION" << nl; return 0;
     }
+
+    deque<char> dq;
+
+    if(oddNum)
+    {
+        mp[who]--; if(mp[who] == 0) mp.erase(who);
+        dq.push_back(who);
+    }
+
+    for(auto [x, y] : mp)
+    {
+        for (int i = 0; i < y; i++)
+        {
+            if(i % 2 == 0) dq.push_front(x);
+            else dq.push_back(x);
+        }
+    }
+
+    // print(dq);
+    for(auto e : dq) cout << e;
 
     return 0;
 }

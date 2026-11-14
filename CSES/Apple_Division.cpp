@@ -1,28 +1,31 @@
 #include <bits/stdc++.h>
 #define nl '\n'
-#define ll long long int
-#define all(v) v.begin(),v.end()
-#define print(v) for(auto data : v) cout << data << " "; cout << nl
+#define int long long
+#define all(c) c.begin(),c.end()
+#define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
 
-int main()
+int32_t main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
     int n; cin >> n;
-    vector<int> v(n); for(auto &data : v) cin >> data;
+    vector<int> a(n);
+    for(auto &e : a) cin >> e;
 
-    ll mn = LLONG_MAX;
-    for (int mask = 0; mask < (1<<n); mask++)
+    int mn = 1E18;
+    for (int i = 0; i < (1 << n); i++)
     {
-        ll a = 0, b = 0;
-        for (int i = 0; i < n; i++)
+        int x = 0, y = 0;
+        for (int j = 0; j < n; j++)
         {
-            if((mask >> i) & 1) a += v[i];
-            else b += v[i];
+            if((i >> j) & 1) x += a[j];
+            else y += a[j];
         }
-        mn = min(mn, abs(a-b));
+        
+        mn = min(mn, abs(x - y));
     }
+    
     cout << mn << nl;
 
     return 0;

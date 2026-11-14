@@ -4,25 +4,32 @@
 #define all(c) c.begin(),c.end()
 #define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
-ll MOD = 1E9 + 7;
+const int MOD = 1e9 + 7;
+
+// mod + normal both 
 ll Pow(ll a, ll b) // O(log b)
-{
-    ll ans = 1 % MOD;
+{ 
     a %= MOD;
     if (a < 0) a += MOD;
-    while (b) 
-    {
-        if (b & 1) ans = (ans * a) % MOD;
+    ll ans = 1;
+    while (b) {
+        if (b & 1) {
+            // ans = ans * a;
+            ans = (ans * a) % MOD;
+        }
+        // a = a * a;
         a = (a * a) % MOD;
         b >>= 1;
     }
     return ans;
 }
+
 int main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-    ll n; cin >> n;
+    int n; cin >> n;
+
     cout << Pow(2, n) << nl;
 
     return 0;

@@ -1,17 +1,31 @@
 #include <bits/stdc++.h>
+#define nl '\n'
+#define ll long long
+#define all(c) c.begin(),c.end()
+#define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
-typedef long long ll;
 
-bool isSq(ll p) {
-    ll x = p/2;
-    p = x * x;
-    ll s = sqrtl(p);
-    return s * s == p;
-}
+int main()
+{
+    ios_base::sync_with_stdio(false); cin.tie(NULL);
 
+    int n; cin >> n;
+    vector<int> a(n);
+    for(auto &e : a) cin >> e;
 
-int main() {
-    ll n; cin >> n;
-    for (ll m = 9; m <= n; m += 2)
-        cout << m << (isSq(m - 9) ? " YES" : " NO") << "\n";
+    sort(all(a));
+
+    set<int> diff;
+    for (int i = 0; i < n - 1; i++)
+    {
+        diff.insert(a[i + 1] - a[i]);
+    }
+    if(n == 1 || (diff.size() == 1 && diff.count(0)))
+    {
+        cout << 0 << nl; return 0;
+    }
+
+    
+
+    return 0;
 }

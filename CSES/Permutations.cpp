@@ -10,25 +10,28 @@ int main()
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
     int n; cin >> n;
-    if(n <= 3)
+
+    if(n == 2 || n == 3)
     {
-        if(n == 1) cout << 1 << nl;
-        else cout << "NO SOLUTION" << nl; 
-        return 0;
+        cout << "NO SOLUTION" << nl; return 0;
     }
 
-    vector<int> res;
+    if(n == 4)
+    {
+        cout << "2 4 1 3" << nl; return 0;
+    }
+
+    vector<int> A;
+    for (int i = 1; i <= n; i += 2)
+    {
+        A.push_back(i);
+    }
     for (int i = 2; i <= n; i += 2)
     {
-        res.push_back(i);
+        A.push_back(i);
     }
-    res.push_back(1); 
-    for (int i = 3; i <= n; i += 2)
-    {
-        res.push_back(i);
-    }
-
-    print(res);
+    
+    print(A);
 
     return 0;
 }

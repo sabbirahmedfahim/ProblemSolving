@@ -9,34 +9,28 @@ int main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-    int n, x; cin>>n>>x;
-    vector<int>a(n); for(auto &e : a) cin>>e;
-    map<int, int> mp;
-    for(auto e : a) mp[e]++;
+    int n, x; cin >> n >> x;
+    vector<int> a(n);
+    for(auto &e : a) cin >> e;
 
-    int c, d;
+    map<int, vector<int>> mp;
     for (int i = 0; i < n; i++)
     {
-        if(mp.count(x - a[i]))
-        {
-            if((2 * a[i]) == x && mp[a[i]] == 1) continue;
-            else if((2 * a[i]) == x) c = a[i], d = a[i];
-            else c = a[i], d = x - a[i];
-        }
-    }
-
-    int idx1 = -1, idx2 = -1;
-    for (int i = 0; i < n; i++)
-    {
-        if(idx1 == -1 && a[i] == c) 
-        {
-            idx1 = i + 1; continue;
-        }
-        if(idx2 == -1 && a[i] == d) idx2 = i + 1; 
+        mp[a[i]].push_back(i);
     }
     
-    if(idx1 == -1 || idx2 == -1) cout << "IMPOSSIBLE" << nl;
-    else cout << idx1 << " " << idx2 << nl;
+    for (int i = 0; i < n; i++)
+    {
+        int need = x - a[i];
+        if(need == a[i] && mp[a[i]].size() == 1) continue;
+
+        if(mp.count(need))
+        {
+            cout << i + 1 << " " << mp[need].back() + 1 << nl; return 0;
+        }
+    }
+    
+    cout << "IMPOSSIBLE" << nl;
 
     return 0;
 }

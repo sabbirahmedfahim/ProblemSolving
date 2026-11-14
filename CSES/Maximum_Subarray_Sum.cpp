@@ -1,11 +1,11 @@
 #include <bits/stdc++.h>
 #define nl '\n'
-#define ll long long
+#define int long long
 #define all(c) c.begin(),c.end()
 #define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
 
-int main()
+int32_t main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
@@ -13,18 +13,23 @@ int main()
     vector<int> a(n);
     for(auto &e : a) cin >> e;
 
-    ll finalSum = 0, curSum = 0;
-    for (int i = 0; i < n; i++)
+    int mx = a[0];
+
+    for (int i = 0; i < n; )
     {
-        curSum += a[i];
-        finalSum = max(finalSum, curSum);
+        int curr = 0;
 
-        if(curSum <= 0) curSum = 0;
+        while (i < n)
+        {
+            curr += a[i];
+            mx = max(mx, curr);
+
+            i++;
+            if(curr < 0) break;
+        }
     }
-
-    if(*max_element(all(a)) < 0) finalSum = *max_element(all(a));
     
-    cout << finalSum << nl;
+    cout << mx << nl;
 
     return 0;
 }

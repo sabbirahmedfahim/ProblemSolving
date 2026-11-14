@@ -9,14 +9,14 @@ int main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-    int n; cin >> n ;
-    set<int> s;
-    for (int i = 0; i < n; i++)
+    int n; cin >> n;
+    set<int> A;
+    while (n--)
     {
-        int data; cin >> data;
-        s.insert(data);
+        int data; cin >> data; A.insert(data);
     }
-    cout << s.size() << nl;
     
+    cout<< A.size();
+
     return 0;
 }
