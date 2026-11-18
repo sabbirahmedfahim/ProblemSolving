@@ -1,35 +1,54 @@
 #include <bits/stdc++.h>
 #define nl '\n'
-#define ll long long int
-#define all(v) v.begin(),v.end()
-#define print(v) for(auto data : v) cout << data << " "; cout << nl
+#define int long long
+#define all(c) c.begin(),c.end()
+#define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
-/*
-Observation: 1 <= n <= 5000
-*/
-int main()
+
+int32_t main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-    ll n, x; cin >> n >> x; vector<ll> v(n); 
-    map<ll, ll> mp;
+    int n, x; cin >> n >> x;
+    vector<int> a(n);
+    for(auto &e : a) cin >> e;
+
+    map<int, int> mp, IDX;
     for (int i = 0; i < n; i++)
     {
-        cin >> v[i]; mp[v[i]] = i;
+        mp[a[i]]++; IDX[a[i]] = i;
     }
     
-    for (int i = 0; i < n-2; i++)
+    for (int i = 0; i < n; i++)
     {
-        for (int j = i+1; j < n-1; j++)
+        for (int j = i + 1; j < n; j++)
         {
-            ll target = x - v[i] - v[j];
-            if(mp.count(target) && mp[target] > j) 
+            if(i == j) continue;
+
+            int need = x - (a[i] + a[j]);
+
+            if(a[i] == a[j] && a[i] == need)
             {
-                cout << i+1 << " " << j+1 << " " << mp[target]+1 << nl; return 0;
+                if(mp[need] >= 3)
+                {
+                    cout << i + 1 << " " << j + 1 << " " << IDX[need] + 1 << nl; return 0;
+                }
             }
+            else if(a[i] == need || a[j] == need)
+            {
+                if(mp[need] >= 2)
+                {
+                    cout << i + 1 << " " << j + 1 << " " << IDX[need] + 1 << nl; return 0;
+                }
+            }
+            else if(mp.count(need))
+            {
+                cout << i + 1 << " " << j + 1 << " " << IDX[need] + 1 << nl; return 0;
+            }
+            else continue;
         }
-        if(mp[v[i]] == i) mp.erase(v[i]);
     }
+    
     cout << "IMPOSSIBLE" << nl;
 
     return 0;

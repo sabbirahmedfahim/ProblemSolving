@@ -1,38 +1,48 @@
 #include <bits/stdc++.h>
 #define nl '\n'
-#define ll long long int
-#define all(v) v.begin(),v.end()
-#define print(v) for(auto data : v) cout << data << " "; cout << nl
+#define int long long
+#define all(c) c.begin(),c.end()
+#define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
 
-int main()
+int32_t main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-    int n, t; cin >> n >> t; vector<ll> v(n); for(auto &c : v) cin >> c;
+    int n, t; cin >> n >> t;
+    vector<int> a(n);
+    for(auto &e : a) cin >> e;
 
-    auto canWePlace = [&](ll seconds)
+    auto canWePlace = [&](int mid)
     {
-        ll data = 0;
-        for (int i = 0; i < n; i++)
+        int cnt = 0;
+        for(auto e : a)
         {
-            data += (seconds/v[i]);
-            if(data >= t) return true;
+            cnt += mid / e;
+
+            if(cnt >= t) return true;
         }
+
         return false;
     };
 
-    ll l = 1, r = 1E18, mid, ans;
-    while (l <= r)
+    // canWePlace(8);
+
+    int lo = 1, hi = 1E18, res = -1;
+
+    while (lo <= hi)
     {
-        mid = l+(r-l)/2;
+        int mid = lo + (hi - lo)/2;
+
         if(canWePlace(mid))
         {
-            ans = mid; r = mid - 1;
+            res = mid;
+            hi = mid - 1;
         }
-        else l = mid + 1;
+        else lo = mid + 1;
     }
-    cout << ans << nl;
+    
+    cout << res << nl;
 
     return 0;
 }
