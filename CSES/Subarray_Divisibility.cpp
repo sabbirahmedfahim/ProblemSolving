@@ -1,36 +1,34 @@
-// resolved
 #include <bits/stdc++.h>
 #define nl '\n'
-#define ll long long int
-#define all(v) v.begin(),v.end()
-#define print(v) for(auto data : v) cout << data << " "; cout << nl
+#define int long long
+#define all(c) c.begin(),c.end()
+#define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
-void solve()
-{
-    int n; cin >> n; vector<ll> v(n); 
 
-    map<ll, ll> mp; mp[0]++; ll sum = 0, cnt = 0;
-    for (int i = 0; i < n; i++)
-    {
-        cin >> v[i];
-        sum += v[i];
-        // sum = (sum+n)%n; // it can not handle negative modulus
-        sum = ((sum%n)+n)%n;
-        /*
-        // cnt += mp.count(sum); 
-        why are mp.count(x) and mp[x] not equal?
-        Big Lesson: mp.count(x) returns TRUE/FALSE, total count return korena !!!
-        */
-        cnt += mp[sum]; 
-        mp[sum]++;
-    }
-    cout << cnt << nl;
-}
-int main()
+int32_t main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
- 
-    solve();
- 
+
+    int n; cin >> n;
+    vector<int> a(n);
+    for(auto &e : a) cin >> e;
+
+    int ans = 0, currSum = 0;
+
+    for (int l = 0, r = 0; r < n; r++)
+    {
+        currSum += a[r];
+
+        while (l < r && currSum % n)
+        {
+            currSum -= a[l];
+            l++;
+        }
+        
+        if(currSum % n == 0) ans++;
+    }
+    
+    cout << ans << nl;
+
     return 0;
 }
