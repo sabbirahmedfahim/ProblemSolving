@@ -6,39 +6,24 @@
 using namespace std;
 void solve()
 {
-    string s; int a, b; cin >> s >> a >> b;
+    string s; int sa, sb; cin >> s >> sa >> sb; int n = s.size();
 
-    int n = s.size();
+    int si, sj;
 
-    int aliceHere, bobHere;
     for (int i = 0; i < n; i++)
     {
-        if(s[i] == 'A') aliceHere = i;
-        if(s[i] == 'B') bobHere = i;
+        if(s[i] == 'A') si = i;
+        if(s[i] == 'B') sj = i;
     }
     
-
-    vector<int> cnt(n, 0);
-
-    for (int i = aliceHere; i < n; i += a)
+    while (si < sj)
     {
-        cnt[i]++;
-    }
-    for (int i = bobHere; i >= 0; i -= b)
-    {
-        cnt[i]++;
-    }
-
-    print(cnt);
-    for (int i = 0; i < n; i++)
-    {
-        if(cnt[i] == 2)
-        {
-            cout << "unsafe" << nl; return;
-        }
+        si += sa;
+        sj -= sb;
     }
     
-    cout << "safe" << nl;
+    if(si == sj) cout << "unsafe" << nl;
+    else cout << "safe" << nl;
 }
 int main()
 {
