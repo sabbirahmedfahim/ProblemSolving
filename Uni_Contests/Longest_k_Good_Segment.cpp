@@ -9,55 +9,44 @@ int main()
 {
     ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-    int n, k; cin >> n >> k;
+    int n,k; cin >> n>>k;
     vector<int> a(n);
     for(auto &e : a) cin >> e;
 
-    vector<int> freq;
-    map<int, pair<int, int>> myIdx;
-
-    for (int i = 0; i < n; )
+    auto canWePlace = [&](int mid)
     {
-        int data = a[i], idx = i;
-
-        int cnt = 0;
-        while (i < n && a[i] == data)
+        int currGoodSeg = 1, prev = a[0];
+        for (int l = 0, r = 0; r < n; r++)
         {
-            cnt++; i++;
+            if(a[r] != prev) currGoodSeg++;
+
+            if(r - l + 1 == mid)
+            {
+                if(a[l] != a[l + 1]) currGoodSeg--;
+
+                l++;
+            }
+
+            prev = a[r];
         }
         
-        freq.push_back(cnt);
-        myIdx[freq.size() - 1] = {idx, i - 1};
-    }
-    
-    // print(freq);
+        return currGoodSeg <= k;
+    };
 
-    n = freq.size();
+    int hi = n, lo = 1, res = -1;
 
-    int resI, resJ, mxScore = 0, currScore = 0;
-
-    for (int l = 0, r = 0; r < n; r++)
+    while (lo <= hi)
     {
-        int len = r - l + 1;
-        currScore += freq[r];
-
-        if(len > k)
+        int mid = lo + (hi - lo)/2;
+        if(canWePlace(mid))
         {
-            currScore -= freq[l]; l++;
+            res = mid;
+            lo = mid + 1;
         }
-
-        if(currScore > mxScore)
-        {
-            mxScore = currScore; resI = l, resJ = r;
-        }
+        else hi = mid - 1;
     }
-    
-    resI = myIdx[resI].first;
-    resJ = myIdx[resJ].second;
-    ++resI, ++resJ;
-    
-    cout << resI << ' ' << resJ << nl;
-    
+
+    cout << res << nl;
 
     return 0;
 }
