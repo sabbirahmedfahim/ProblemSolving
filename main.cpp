@@ -1,80 +1,106 @@
 #include <bits/stdc++.h>
-#define nl "\n"
+#define nl '\n'
+#define ll long long
 using namespace std;
 
-void solve(){
-    int n, q;
-    cin >> n >> q;
-    string s; cin >> s;
+int main()
+{
+    ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-    // runs of equal digits
-    vector<int> st, en, d, id(n);
-    vector<char> type;               // 'G' good, 'C' check (ends only), 'B' bad
-    for(int i = 0; i < n; i++){
-        int r = i;
-        while(r + 1 < n && s[r + 1] == s[i]) r++;
-        int num = s[i] - '0';
-        int cnt = r - i + 1;
-        char t;
-        if(cnt % num == 0) t = 'G';
-        else if(cnt > num) t = 'C';
-        else t = 'B';
-        for(int j = i; j <= r; j++) id[j] = st.size();
-        st.push_back(i);
-        en.push_back(r);
-        d.push_back(num);
-        type.push_back(t);
-        i = r;
+    const ll CAP = 1000000;
+    deque<int> d;
+    bool rev = false;
+    ll sum = 0;
+    string c;
+
+    while(cin >> c)
+    {
+        if(c == "PUSH")
+        {
+            int v; cin >> v;
+            if((ll)d.size() == CAP)
+            {
+                if(!rev) { sum -= d.front(); d.pop_front(); }
+                else { sum -= d.back(); d.pop_back(); }
+            }
+            if(!rev) d.push_back(v);
+            else d.push_front(v);
+            sum += v;
+        }
+        else if(c == "POP")
+        {
+            if(!d.empty())
+            {
+                if(!rev) { sum -= d.back(); d.pop_back(); }
+                else { sum -= d.front(); d.pop_front(); }
+            }
+        }
+        else if(c == "PRINT")
+        {
+            if(d.empty()) cout << "-" << nl;
+            else cout << (rev ? d.front() : d.back()) << nl;
+        }
+        else if(c == "SIZE")
+        {
+            cout << d.size() << nl;
+        }
+        else if(c == "SUM")
+        {
+            cout << sum << nl;
+        }
+        else if(c == "REVERSE")
+        {
+            rev = !rev;
+        }
+        else
+        {
+            ll n; cin >> n;
+            ll m = d.size();
+            if(m == 0 || m == CAP) continue;
+            ll total = m * (n + 1);
+            if(total <= CAP)
+            {
+                ll k = n * m;
+                deque<int> X = d;
+                ll curr = 0;
+                if(rev) curr = m - 1;
+
+                for(ll j = 0; j < k; j++)
+                {
+                    ll jj = j % m;
+                    int v;
+                    if(!rev) v = d[jj];
+                    else v = d[m - 1 - jj + j];
+
+                    if(!rev) 
+                    {
+                        d.push_back(d[curr]);
+                        curr++; curr %= m;
+                    }
+                    else 
+                    {
+                        d.push_front(d[curr]);
+                        curr--; if(curr == -1) curr = m - 1;
+                    }
+                    sum += v;
+                }
+            }
+            else
+            {
+                ll k = CAP - m;
+                for(ll t = 0; t < k; t++)
+                {
+                    ll jj = m - 1 - (t % m);
+                    int v;
+                    if(!rev) v = d[jj + t];
+                    else v = d[m - 1 - jj];
+                    if(!rev) d.push_front(v);
+                    else d.push_back(v);
+                    sum += v;
+                }
+            }
+        }
     }
 
-    int m = st.size();
-    // prefix counts over runs
-    vector<int> pB(m + 1, 0), pC(m + 1, 0);
-    for(int i = 0; i < m; i++){
-        pB[i + 1] = pB[i] + (type[i] == 'B');
-        pC[i + 1] = pC[i] + (type[i] == 'C');
-    }
-
-    while(q--){
-        int l, r; cin >> l >> r;
-        l--; r--;
-        int a = id[l], b = id[r];
-
-        // same run: only length check
-        if(a == b){
-            int len = r - l + 1;
-            cout << (len % d[a] == 0 ? "YES" : "NO") << nl;
-            continue;
-        }
-
-        // 1) any Bad run overlapping [l,r] -> NO
-        if(pB[b + 1] - pB[a] > 0){
-            cout << "NO" << nl;
-            continue;
-        }
-
-        // 2) any C (or B) strictly in the middle -> NO
-        if(b - a >= 2 && pC[b] - pC[a + 1] > 0){
-            cout << "NO" << nl;
-            continue;
-        }
-
-        // 3) check left and right end runs (they may be clipped)
-        int leftLen  = en[a] - l + 1;
-        int rightLen = r - st[b] + 1;
-        if(leftLen % d[a] != 0 || rightLen % d[b] != 0){
-            cout << "NO" << nl;
-            continue;
-        }
-
-        // 4) nothing wrong
-        cout << "YES" << nl;
-    }
-}
-
-int main(){
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    solve();
     return 0;
 }
