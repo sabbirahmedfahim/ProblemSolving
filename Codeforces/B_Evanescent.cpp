@@ -8,36 +8,32 @@ void solve()
 {
     int n; string s; cin >> n >> s;
 
-    map<char, int> mp;
+    int value = 0;
 
-
-    int ans = 0; 
+    for (int i = 0; i < n; )
+    {
+        char c = s[i];
+        while (i < n && c == s[i])
+        {
+            i++;
+        }
+        value++;
+    }
+    
+    int canDel = 0;
     for (int i = 0; i < n - 2; i++)
     {
-        if(s[i] != s[i + 1] && s[i + 1] != s[i + 2])
+        if(s[i] != s[i + 1] && s[i + 1] != s[i + 2] && s[i] == s[i + 2])
         {
-            s[i + 1] = '0'; 
-
-            break;
+            canDel = 2; break;
+        }
+        if(s[i] != s[i + 1] && s[i + 1] != s[i + 2] && s[i] != s[i + 2])
+        {
+            canDel = max(canDel, 1);
         }
     }
-
-    int cnt = 0;
-    // cnt += ans;
-
-    for (int i = 0; i < n - 1; i++)
-    {
-        if(s[i + 1] == '0')
-        {
-            if(s[i] != s[i + 2]) cnt++;
-        }
-        else if(s[i] == '0');
-        else if(s[i] != s[i + 1]) cnt++;
-    }
-
-    cnt++;
     
-    cout << cnt << nl;
+    cout << value - canDel << nl;
 }
 int main()
 {

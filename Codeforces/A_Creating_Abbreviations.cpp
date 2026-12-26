@@ -1,4 +1,3 @@
-// resolved (i dont want this type statement again. unclear statement.)
 #include <bits/stdc++.h>
 #define nl '\n'
 #define ll long long
@@ -9,29 +8,30 @@ void solve()
 {
     int n, m; cin >> n >> m;
 
-    map<char, int> mp, arektaMp;
-    for (int i = 0; i < n; i++)
+    set<char> st;
+    while (n--)
     {
         string s; cin >> s;
 
-        for(auto e : s) mp[(char) toupper(e)]++;
+        st.insert(toupper(s[0]));
     }
-
-    for (int i = 0; i < m; i++)
+    
+    bool ok = true;
+    while (m--)
     {
         string s; cin >> s;
-        for(auto e : s) arektaMp[e]++;
-    }
 
-    for(auto [x, y] : arektaMp)
-    {
-        if(!mp.count(x))
+        for(auto e : s)
         {
-            cout << "NO" << nl; return;
+            if(!st.count(e))
+            {
+                ok = false;
+            }
         }
     }
-
-    cout << "YES" << nl;
+    
+    if(ok) cout << "YES" << nl;
+    else cout << "NO" << nl;
 }
 int main()
 {
