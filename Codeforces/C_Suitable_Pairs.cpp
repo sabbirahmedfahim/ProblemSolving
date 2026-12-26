@@ -23,6 +23,17 @@ void solve()
     vector<int> a(n);
     for(auto &e : a) cin >> e;
 
+    map<int, int> valueMinimize;
+    int curr = 1;
+    for(auto &e : a)
+    {
+        if(!valueMinimize.count(e)) 
+        {
+            valueMinimize[e] = curr++;
+        }
+        e = valueMinimize[e];
+    }
+
     blockSize = sqrtl(n) + 1;
     int queries = 0;
 
@@ -38,6 +49,7 @@ void solve()
         for (int i = 0; i < y.size() - 1; i++)
         {
             X.push_back({y[i], y[i + 1]});
+            if(i + 2 < y.size()) X.push_back({y[i], y[i + 2]});
         }
     }
     
@@ -61,7 +73,7 @@ void solve()
     // return;
     
     ll tot = 0;
-    map<int, int> mp;
+    vector<int> mp(n + 1);
 
     int curr_l = 0, curr_r = -1, l, r;
     ll koyjon = 0;

@@ -8,58 +8,65 @@ void solve()
 {
     int n; cin >> n;
     vector<int> a(n);
-    for(auto &e : a) cin >> e;
-    sort(all(a));
+    for(auto &e : a) cin>>e;
 
-    deque<int> A, B, res;
-
-    map<int,int> mp;
+    map<int, int> mp;
     for(auto e : a) mp[e]++;
 
-    for(auto &[x, y] : mp)
+    multiset<int> A, B, C;
+    for(auto [x, y] : mp)
     {
-        A.push_back(x);
-        if(y >= 2) B.push_back(x);
-    }
-
-    int mx = 0; 
-    for(auto e : A) mx = max(mx, e);
-
-    if(!B.empty())
-    {
-        reverse(all(B));
-        for(auto e : B) mx = max(mx, e);
-    }
-    
-    int cnt = 0;
-    for(auto e : A) 
-    {
-        if(e == mx) continue;
-        res.push_back(e);
-        cnt++;
-    }
-    
-    int koybar = mp[mx];
-    while (koybar--)
-    {
-        res.push_back(mx);
-    }
-    cnt++;
-    if(mp[mx] >= 2) cnt++;
-
-    if(!B.empty())
-    {
-        for(auto e : B) 
+        if(y == 1) A.insert(x);
+        else 
         {
-            if(e == mx) continue;
-            res.push_back(e);
-            cnt++;
+            A.insert(x); B.insert(x);
+
+            for (int i = 0; i < y - 2; i++) C.insert(x);
         }
     }
 
-    cout << cnt << nl;
+    vector<int> ans;
+    for(auto e : A) ans.push_back(e);
+    if(!C.empty())
+    {
+        for(auto e : C) ans.push_back(e);
+    }
+    if(!B.empty())
+    {
+        vector<int> arektaB;
+        for(auto e: B) arektaB.push_back(e);
+        reverse(all(arektaB));
 
-    print(res);
+        for(auto e : arektaB) ans.push_back(e);
+    }
+
+    deque<int> dq;
+    for(auto e : ans) dq.push_back(e);
+
+    int cnt = 0;
+
+    int prev = -1;
+    while (!dq.empty())
+    {
+        if(prev < dq.front()) 
+        {
+            cnt++; prev = dq.front(); dq.pop_front();
+        }
+        else break;
+    }
+    prev = -1;
+    while (!dq.empty())
+    {
+        if(prev < dq.back()) 
+        {
+            cnt++; prev = dq.back(); dq.pop_back();
+        }
+        else break;
+    }
+    
+    
+    cout<< cnt << nl;
+    print(ans);
 }
 int main()
 {
