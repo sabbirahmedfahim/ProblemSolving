@@ -4,16 +4,36 @@
 #define all(c) c.begin(),c.end()
 #define print(c) for(auto e : c) cout << e << " "; cout << nl
 using namespace std;
-/*
-Rock beats Scissors;
-Scissors beats Paper;
-Paper beats Rock;
-*/
 void solve()
 {
-    int x, y, z; cin >> x >> y >> z;
-    
-    
+    int rock, scissors, paper; cin >> rock >> scissors >> paper;
+
+    int n = rock + scissors + paper;
+
+    if(rock >= max({rock, scissors, paper}))
+    {
+        for (int i = 0; i < n; i++)
+        {
+            cout << 'P';
+        }
+        cout << nl;
+    }
+    else if(scissors >= max({rock, scissors, paper}))
+    {
+        for (int i = 0; i < n; i++)
+        {
+            cout << 'R';
+        }
+        cout << nl;
+    }
+    else 
+    {
+        for (int i = 0; i < n; i++)
+        {
+            cout << 'S';
+        }
+        cout << nl;
+    }
 }
 int main()
 {
