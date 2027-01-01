@@ -1,3 +1,4 @@
+// resolved
 #include <bits/stdc++.h>
 #define nl '\n'
 #define ll long long
@@ -6,11 +7,30 @@
 using namespace std;
 void solve()
 {
-    int n, q; cin >> n >> q;
+    int n, k; cin >> n >> k;
     vector<int> a(n);
     for(auto &e : a) cin >> e;
 
+    string s(n, '0');
+
+    int needIQ = 0;
+
+    reverse(all(a));
+    for (int i = 0; i < n; i++)
+    {
+        if(a[i] <= needIQ)
+        {
+            s[i] = '1';
+        }
+        else if(needIQ < k)
+        {
+            s[i] = '1';
+            needIQ++;
+        }
+    }
     
+    reverse(all(s));
+    cout << s << nl;
 }
 int main()
 {
